@@ -14,12 +14,12 @@ class UtilsTestCase(TestCase):
             .getOrCreate()
 
     def test_datafile_loading(self):
-        sample_df = load_survey_df(self.spark, "data/sample.csv")
+        sample_df = load_survey_df(self.spark, "01-HelloSpark/data/sample.csv")
         result_count = sample_df.count()
         self.assertEqual(result_count, 9, "Record count should be 9")
 
     def test_country_count(self):
-        sample_df = load_survey_df(self.spark, "data/sample.csv")
+        sample_df = load_survey_df(self.spark, "01-HelloSpark/data/sample.csv")
         count_list = count_by_country(sample_df).collect()
         count_dict = dict()
         for row in count_list:
